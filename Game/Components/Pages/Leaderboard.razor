@@ -24,6 +24,8 @@
         <section class="summary">
             <h1>Íme az eredmény:</h1>
             <p>@Evaluation.GetTotalEvaluation(GameState.CurrentPlayer.TotalScore)</p>
+            <p>@Evaluation.GetMotivationEvaluation(GameState.CurrentPlayer.Stats.Success)</p>
+            <p>@Evaluation.GetEnergyEvaluation(GameState.CurrentPlayer.Stats.Energy)</p>
         </section>
 
         <section class="ranking">

@@ -14,6 +14,27 @@ public class Evaluation
         };
     }
 
+    public static string GetMotivationEvaluation(int success)
+    {
+        return success switch
+        {
+            < 17 => "A hallgatók motivációja alig erősödött. Ahhoz, hogy az oktatási innovációnak értelme legyen, ennél nagyobb hatással kell bírnia a hallgatókra.",
+            < 28 => "A hallgatók motivációja erősödött az újításaitok hatására, de azért érdemes átgondolnod, hogyan lehetett volna az újításaitokat úgy végig venni, hogy az jobban tetszen a hallgatóknak, ők maguk jobban bevonódjanak és a magukénak érezzék a változásokat.",
+            < 33 => "A hallgatók motivációja pozitívan fejlődött. A véghez vitt újításaitoknak volt értelme.",
+            < 37 => "A hallgatók motivációja kimagasló mértékben javult. A véghez vitt újításaitok teljes mértékben meghozták a kívánt hatást.",
+            _ => "A hallgatók motivációs szintje elképesztő mértékben emelkedett. A véghez vitt újításaitok nemcsak meghozták a kívánt hatást, hanem messze túlszárnyalták azt!"
+        };
+    }
+
+    public static string GetEnergyEvaluation(int energy)
+    {
+        return energy switch
+        {
+            < 36 => "Mindezt viszont úgy érted el, hogy sok energiát áldoztál az újításra. Erre figyelj máskor, nehogy hosszú távon túlzottan kimerülj oktatóként!",
+            _ => "Ráadásul mindezt úgy érted el, hogy jól gazdálkodtál az energiáddal."
+        };
+    }
+
     public static string GetHalftimeEvaluation(StatType statType, int value, ILogger logger)
     {
         var level = value switch
