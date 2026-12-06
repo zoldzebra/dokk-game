@@ -2,6 +2,18 @@
 
 public class Evaluation
 {
+    public static string GetTotalEvaluation(int total)
+    {
+        return total switch
+        {
+            < 100 => "A pontjaid alapján érdemesebb elmélyültebben átgondolni az oktatási innováció gyakorlatát. Legközelebb építs a játék tanulságaira, legjobb, ha még egyszer játszol!",
+            < 120 => "Eleget tanultál ahhoz az oktatási innovációról, hogy a későbbiekben ne legyél elveszve egy ilyen felsőoktatási helyzetben!",
+            < 140 => "Jó ismerője lettél az oktatási innovációnak, jó teljesítményt nyújtottál!",
+            < 150 => "Szakértője lettél az oktatási innovációnak, kimagasló teljesítmény!",
+            _ => "Mestere lettél az oktatási innovációnak, csúcsteljesítmény!"
+        };
+    }
+
     public static string GetHalftimeEvaluation(StatType statType, int value, ILogger logger)
     {
         var level = value switch
