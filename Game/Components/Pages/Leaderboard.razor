@@ -23,7 +23,7 @@
     {
         <section class="summary">
             <h1>Íme az eredmény:</h1>
-            <p>@GetGeneralEvaluationText(GameState.CurrentPlayer.Stats)</p>
+            <p>@Evaluation.GetTotalEvaluation(GameState.CurrentPlayer.TotalScore)</p>
         </section>
 
         <section class="ranking">
@@ -133,24 +133,6 @@
         return indicesToShow
             .OrderBy(i => i)
             .Select(i => (entries[i], i + 1));
-    }
-
-    private string GetGeneralEvaluationText(Stats stats)
-    {
-        switch (stats.Energy + stats.Success)
-        {
-            case < 45:
-                return "Kevéssé jó! Kedves Játékos! A pontszámod alapján összességében nem túj jó teljesítménnyel zártad ezt a játékot, mert a végére alacsony pontszámod maradt. Ez azt jelenti, hogy a játék során több olyan döntést is hoztál, ami nagyon sok energiát emésztett fel, viszont alig sikerült vele növelned a hallgatói elégedettséget. A félév végére teljesen elfáradtál, lemerültél és ennek ellenére nem sikerült elégedettebbé tenni a hallgatóidat.Arra érdemes figyelni, hogy bár fontos a hallgatói elégedettség, de az is fontos, hogy oktatóként ne használjuk fel, égessük el az összes energiánkat.";
-
-            case >= 55:
-                if (stats.Energy >= 15)
-                    return "Kiváló! Kedves Játékos! Magas pontszámot, kiváló teljesítményt értél el a játékban, ami azt jelenti, hogy úgy értél el magas hallgatói elégedettséget, hogy viszonylag sok energiapontod meg is maradt. A játék folyamán tehát sok  olyan jó  döntést hoztál, ami kevesebb energiabefektetéssel magasabb hallgatói elégedettséget eredményezett.";
-                else
-                    return "Kiváló! Kedves Játékos! Magas pontszámot, kiváló teljesítményt értél el a játékban, ami azt jelenti, hogy magas hallgatói elégedettséget értél el, de kevés energiapontod maradt. Érdemes mérlegelni, hogy a hallgatói elégedettség persze fontos, de az is, hogy oktatóként maradjon elegendő erő és motiváltság.";
-
-            default:
-                return "Jó! Kedves Játékos! A pontszámod alapján jó teljesítményt értél el a játékban, azaz a hallgatói elégedettség is nőtt és energiapontod is maradt. Arra érdemes figyelni, hogy bár fontos a hallgatói elégedettség, de az is fontos, hogy oktatóként ne használjuk fel, égessük el az összes energiánkat. A  játékban hoztál olyan döntést is, ami több energiát emésztett fel, mint amennyi hasznot hozott.";
-        };
     }
 }
 
