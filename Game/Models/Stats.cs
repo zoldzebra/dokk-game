@@ -34,11 +34,11 @@ public class Stats
         {
             // Zsófia
             case (Gender.Female, Age.Young):
-                return new Stats(48, 0, 5, 5, 3, 4, 3);
+                return new Stats(50, 0, 5, 5, 3, 4, 3);
 
             // Gabriella
             case (Gender.Female, Age.Old):
-                return new Stats(46, 0, 3, 5, 4, 5, 3);
+                return new Stats(48, 0, 3, 5, 4, 5, 3);
 
             // Máté
             case (Gender.Male, Age.Young):
@@ -46,7 +46,7 @@ public class Stats
 
             // Iván
             case (Gender.Male, Age.Old):
-                return new Stats(44, 0, 5, 3, 3, 5, 4);
+                return new Stats(48, 0, 5, 3, 3, 5, 4);
 
             default:
                 int baseVal = 5;
