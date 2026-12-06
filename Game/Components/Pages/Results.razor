@@ -33,6 +33,9 @@
         </section>
 
         <section class="stat-evaluation">
+            @{
+                var initialStats = GameState.CurrentPlayer!.InitialStats.AsDictionary();
+            }
             @foreach (KeyValuePair<string, (string Canonical, int Value, StatType Type)> stat in GameState.CurrentPlayer!.Stats.AsDictionary())
             {
                 @if (stat.Value.Type != StatType.Energy && stat.Value.Type != StatType.Success)
@@ -47,7 +50,7 @@
                             <span class="value">@stat.Value.Value</span>
                         </div>
                         <h3>@stat.Key</h3>
-                        <p>@Evaluation.GetHalftimeEvaluation(stat.Value.Type, stat.Value.Value, Logger)</p>
+                        <p>@Evaluation.GetHalftimeEvaluation(stat.Value.Type, stat.Value.Value, initialStats[stat.Key].Value, Logger)</p>
                     </div>
                 }
             }

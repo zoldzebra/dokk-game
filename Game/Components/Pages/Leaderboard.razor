@@ -25,7 +25,7 @@
             <h1>Íme az eredmény:</h1>
             <p>@Evaluation.GetTotalEvaluation(GameState.CurrentPlayer.TotalScore)</p>
             <p>@Evaluation.GetMotivationEvaluation(GameState.CurrentPlayer.Stats.Success)</p>
-            <p>@Evaluation.GetEnergyEvaluation(GameState.CurrentPlayer.Stats.Energy)</p>
+            <p>@Evaluation.GetEnergyEvaluation(GameState.CurrentPlayer.Stats.Energy, GameState.CurrentPlayer.InitialStats.Energy)</p>
         </section>
 
         <section class="ranking">
@@ -44,6 +44,9 @@
         </section>
 
         <section class="stat-evaluation">
+            @{
+                var initialStats = GameState.CurrentPlayer!.InitialStats.AsDictionary();
+            }
             @foreach (KeyValuePair<string, (string Canonical, int Value, StatType Type)> stat in GameState.CurrentPlayer!.Stats.AsDictionary())
             {
                 @if (stat.Value.Type != StatType.Energy && stat.Value.Type != StatType.Success)
@@ -58,7 +61,7 @@
                             <span class="value">@stat.Value.Value</span>
                         </div>
                         <h3>@stat.Key</h3>
-                        <p>@Evaluation.GetTerminalEvaluation(stat.Value.Type, stat.Value.Value, Logger)</p>
+                        <p>@Evaluation.GetTerminalEvaluation(stat.Value.Type, stat.Value.Value, initialStats[stat.Key].Value, Logger)</p>
                     </div>
                 }
             }
