@@ -14,6 +14,8 @@ public class Player
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? CompletedAt { get; set; }
 
+    public Stats InitialStats => Game.Models.Stats.GetDefault(Type.Level, Type.Gender, Type.Age);
+
     public int TotalScore => Stats.Total;
 
     public void TakeChoice(Choice choice, Situation situation)

@@ -26,18 +26,20 @@ public class Evaluation
         };
     }
 
-    public static string GetEnergyEvaluation(int energy)
+    public static string GetEnergyEvaluation(int currentEnergy, int initialEnergy)
     {
-        return energy switch
+        var energyLoss = initialEnergy - currentEnergy;
+        return energyLoss switch
         {
-            < 36 => "Mindezt viszont úgy érted el, hogy sok energiát áldoztál az újításra. Erre figyelj máskor, nehogy hosszú távon túlzottan kimerülj oktatóként!",
+            >= 35 => "Mindezt viszont úgy érted el, hogy sok energiát áldoztál az újításra. Erre figyelj máskor, nehogy hosszú távon túlzottan kimerülj oktatóként!",
             _ => "Ráadásul mindezt úgy érted el, hogy jól gazdálkodtál az energiáddal."
         };
     }
 
-    public static string GetHalftimeEvaluation(StatType statType, int value, ILogger logger)
+    public static string GetHalftimeEvaluation(StatType statType, int currentValue, int initialValue, ILogger logger)
     {
-        var level = value switch
+        var statGain = currentValue - initialValue;
+        var level = statGain switch
         {
             < 3 => EvaluationLevel.Bad,
             < 5 => EvaluationLevel.Average,
@@ -50,9 +52,10 @@ public class Evaluation
         return text;
     }
 
-    public static string GetTerminalEvaluation(StatType statType, int value, ILogger logger)
+    public static string GetTerminalEvaluation(StatType statType, int currentValue, int initialValue, ILogger logger)
     {
-        var level = value switch
+        var statGain = currentValue - initialValue;
+        var level = statGain switch
         {
             < 9 => EvaluationLevel.Bad,
             < 13 => EvaluationLevel.Average,
