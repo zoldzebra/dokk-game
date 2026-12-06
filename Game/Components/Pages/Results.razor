@@ -47,7 +47,7 @@
                             <span class="value">@stat.Value.Value</span>
                         </div>
                         <h3>@stat.Key</h3>
-                        <p>@GetStatEvaluationText(stat)</p>
+                        <p>@Evaluation.GetHalftimeEvaluation(stat.Value.Type, stat.Value.Value, Logger)</p>
                     </div>
                 }
             }
@@ -136,19 +136,5 @@
         {
             isProcessing = false;
         }
-    }
-
-    private string GetStatEvaluationText(KeyValuePair<string, (string Canonical, int Value, StatType Type)> stat)
-    {
-        switch (stat.Value.Value)
-        {
-            case < 4:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Bad);
-            case >= 6:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Good);
-            default:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Average);
-        }
-        ;
     }
 }

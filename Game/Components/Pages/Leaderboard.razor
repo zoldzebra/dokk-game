@@ -7,6 +7,7 @@
 @inject GameState GameState
 @inject NavigationManager Navigation
 @inject IJSRuntime JS
+@inject ILogger<Leaderboard> Logger
 
 <PageTitle>Rangsor</PageTitle>
 
@@ -55,7 +56,7 @@
                             <span class="value">@stat.Value.Value</span>
                         </div>
                         <h3>@stat.Key</h3>
-                        <p>@GetStatEvaluationText(stat)</p>
+                        <p>@Evaluation.GetTerminalEvaluation(stat.Value.Type, stat.Value.Value, Logger)</p>
                     </div>
                 }
             }
@@ -132,19 +133,6 @@
         return indicesToShow
             .OrderBy(i => i)
             .Select(i => (entries[i], i + 1));
-    }
-
-    private string GetStatEvaluationText(KeyValuePair<string, (string Canonical, int Value, StatType Type)> stat)
-    {
-        switch (stat.Value.Value)
-        {
-            case < 10:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Bad);
-            case >= 15:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Good);
-            default:
-                return Evaluation.GetEvaluation(stat.Value.Type, EvaluationLevel.Average);
-        };
     }
 
     private string GetGeneralEvaluationText(Stats stats)

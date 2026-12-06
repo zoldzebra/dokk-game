@@ -2,20 +2,93 @@
 
 public class Evaluation
 {
-    public static string GetEvaluation(StatType statType, EvaluationLevel level)
+    public static string GetHalftimeEvaluation(StatType statType, int value, ILogger logger)
+    {
+        var level = value switch
+        {
+            < 3 => EvaluationLevel.Bad,
+            < 5 => EvaluationLevel.Average,
+            _ => EvaluationLevel.Good
+        };
+
+        var text = GetHalftimeText(statType, level);
+        if (text == string.Empty)
+            logger.LogWarning("No halftime assessment text for stat {StatType} and level {Level}", statType, level);
+        return text;
+    }
+
+    public static string GetTerminalEvaluation(StatType statType, int value, ILogger logger)
+    {
+        var level = value switch
+        {
+            < 9 => EvaluationLevel.Bad,
+            < 13 => EvaluationLevel.Average,
+            _ => EvaluationLevel.Good
+        };
+
+        var text = GetTerminalText(statType, level);
+        if (text == string.Empty)
+            logger.LogWarning("No terminal assessment text for stat {StatType} and level {Level}", statType, level);
+        return text;
+    }
+
+    private static string GetTerminalText(StatType statType, EvaluationLevel level)
+    {
+        return statType switch
+        {
+            StatType.SelfReflection => level switch
+            {
+                EvaluationLevel.Good => "Nagyon sok pontot szereztél, látszik, hogy rendszeresen gondolkozol a tanítás megújításáról és ennek kapcsán saját oktatói tanulásodról. Nem a kihívásoktól mentes fejlődés a fontos, hanem az újítások eredményeinek elemzése, értékelése. Ebben jó példa lehetsz mások számára is, segíts nekik bátran!",
+                EvaluationLevel.Average => "Elég sok pontot szereztél, látszódik a fejlődés az önreflexió terén. Érdemes talán gyakrabban és mélyebben elemezni azokat a helyzeteket, amelyek segíthetnek az oktatás megújításának értékelésében és a saját oktatói tanulásod elemzésében.",
+                EvaluationLevel.Bad => "Kevés pontot sikerült gyűjtened az önreflexió terén. Úgy tűnik, inkább a rutinjaidra hagyatkozol az oktatásban, pedig érdemes lenne rendszeresebben és elmélyültebben elemezni a fejlesztések eredményeit, és azt, hogy oktatóként miben és hogyan érdemes még fejlődni.",
+                _ => string.Empty
+            },
+            StatType.Competency => level switch
+            {
+                EvaluationLevel.Good => "Nagyon sok pontot szereztél, látszik, hogy szívesen tanulsz új dolgokat az oktatás kapcsán, jól használod a pedagógiai tudásod a hallgatói tanulás eredményesebbé tétele és az innovatív megoldások megtalálása érdekében. Biztatunk arra, hogy kollégáiddal is bátran oszd meg jógyakorlataid, pedagógiai ötleteid akár konferenciákon, publikációk formájában is!",
+                EvaluationLevel.Average => "Elég sok pontot szereztél, látszik, hogy gazdagodott a felsőoktatás-pedagógiai tudásod, és látod, hogy ez hogyan segíti az oktatás megújítását, valamint a hallgatók tanulásának sikerességét. A továbbiakban is keresd a tanulási lehetőségeket, akár formálisabb képzések, konferenciák, akár informális kollegiális beszélgetések keretében.",
+                EvaluationLevel.Bad => "Kevés pontot sikerült gyűjtened, talán kevésbé tartod fontosnak a pedagógiai kérdésekben való elmélyülést. Fontos lehet jobban tájékozódni ezen a területen, mert a felsőoktatás és a világ gyors változásainak értelmezéséhez, átgondolt újítások, oktatási megoldások megtalálásához ma már nélkülözhetetlen a pedagógiai felkészültség.",
+                _ => string.Empty
+            },
+            StatType.Initiative => level switch
+            {
+                EvaluationLevel.Good => "Nagyon sok pontot szereztél, látszik, hogy felismered a változtatásra alkalmas helyzeteket, képes vagy katalizálni az oktatás megújítási folyamatait, jól mozgósítod magad körül az embereket is. Ha az új kezdeményezések élére állsz, mások számára is teret nyitsz. Csak így tovább!",
+                EvaluationLevel.Average => "Elég sok pontot gyűjtöttél, látszik, hogy nem zárkózol el olyan döntések meghozatalától, amelyek pozitív változásokat indítanak el az oktatásban. Kockázatot vállalni, persze nem könnyű. Segítséget jelenthet, ha biztonságos környezetet alakítasz ki magad körül, ahol annak az érzésnek is van helye, hogy nem minden kezdeményezésből lesz végül valami, sőt!",
+                EvaluationLevel.Bad => "Kevés pontot sikerült gyűjtened. Talán kevéssé bízol abban, hogy ötleteid érdemi pozitív változásokat indítanak el az oktatásban, vagy hogy megérné a befektetett energia. Érdemes keresned olyan támogató kollégákat, közösséget, ahol és akikkel bátrabban tudsz új ötleteket felvetni, kezdeményezni.",
+                _ => string.Empty
+            },
+            StatType.Creativity => level switch
+            {
+                EvaluationLevel.Good => "Nagyon sok pontot szereztél, látszik, hogy képes vagy több oldalról is megközelíteni az oktatást és új szempontokat, ötleteket felvetni. Elkötelezettséged a kreatív, új megoldások iránt nemcsak a felsőoktatás megújítását segítheti elő, hanem mások számára is inspiráló lehet.",
+                EvaluationLevel.Average => "Elég sok pontot szereztél, látszódik, hogy nyitott vagy az innovációs folyamatban arra, hogy eltérj a megszokottól és alternatívákban is gondolkodj. Érdemes a jövőben akár gyakrabban is megosztani az ötleteidet olyan kollégákkal, akik más szakterületről és más háttérrel érkeztek, hiszen az új perspektíváik téged is új ötletekre, oktatási projektekre sarkallhat.",
+                EvaluationLevel.Bad => "Kevés pontot sikerült gyűjtened, inkább az ismert megoldásokat keresed, és kevésbé az újdonságokat az oktatás területén. Nehéz az oktatói kreativitásban fejlődni, de a későbbiekben érdemes majd megfigyelni, hogy mások milyen megoldásokat alkalmaznak hasonló helyzetekre; esetleg megosztani az ötleteidet olyanokkal, akik máshogy gondolkodnak, akik új szempontokat vethetnek fel számodra.",
+                _ => string.Empty
+            },
+            StatType.Cooperation => level switch
+            {
+                EvaluationLevel.Good => "Nagyon sok pontot szereztél, látszik, hogy tudatosan és hatékonyan működsz együtt másokkal. Figyelsz másokra, lehet rád számítani a problémák megoldása során. Jó példát mutatsz az együttműködésben, hiszen a csapatod számára te is biztonságos, inspiráló közeget teremtesz. Remek lehet veled csapatban dolgozni!",
+                EvaluationLevel.Average => "Elég sok pontot szereztél, látszik, hogy képes vagy másokkal közösen dolgozni, és nyitott vagy az együttműködésre. Törekszel mások igényeinek figyelembe vételére. Érdemes a későbbiekben is tudatosan figyelni arra, hogy aktívabban vond be a csapattagokat, illetve nyitottan kezeld a visszajelzéseiket.",
+                EvaluationLevel.Bad => "Kevés pontot sikerült gyűjtened, talán kevésbé érzed komfortosnak az együttműködési helyzeteket, esetleg nehezen találod meg a szereped a közös munkában. Érdemes a későbbiekben tudatosan figyelni arra, hogyan tudnád jobban kihasználni a csapatmunka adta előnyöket, és keresni azokat a helyzeteket, ahol biztonságos környezetben gyakorolhatod a közös döntéshozatalt és az empatikus figyelmet.",
+                _ => string.Empty
+            },
+            _ => string.Empty
+        };
+    }
+
+    private static string GetHalftimeText(StatType statType, EvaluationLevel level)
     {
         return statType switch
         {
             StatType.SelfReflection => level switch
             {
                 EvaluationLevel.Good =>
-                    "Az önreflexió területén sok pontot szereztél, ami azt mutatja, hogy oktatói gondolkodásod szerves részét képezi az önreflexió, nyitott vagy rá és rendszeresen gondolkozol a saját tanítási-tanulási folyamatodról, keresed és megtalálod ehhez a megfelelő pillanatokat és eszközöket. Gratulálunk, jó példa lehetsz mások számára is.",
+                    "Már most látszik, hogy nyitott vagy az önreflexióra, az oktatás, innovatív gyakorlatod elemzésére, értékelésére, sokat fejlődtél e területen.",
 
                 EvaluationLevel.Average =>
-                    "Az önreflexió területén gyűjtött pontjaid alapján nyitott vagy az önreflexióra, de még van ebben fejlődési lehetőség. Nem mindig veszed észre az önreflexióra kínálkozó alkalmakat és/vagy nincsenek meg ehhez a kellő módszereid.",
+                    "Már most látszik, hogy az oktatásod és innovatív gyakorlatod elemzésében, értékelésében elindultál a fejlődés útján.",
 
                 EvaluationLevel.Bad =>
-                    "Az önreflexió területén kevés pontot gyűjtöttél, ami arra utalhat, hogy ritkábban gondolkozol a saját tanítási - tanulási folyamatodról, inkább a rutinjaidra hagyatkozol. Érdemes lenne nagyobb hangsúlyt fektetni rá, keresni hozzá időt és módszereket!",
+                    "Érdemes jobban odafigyelned az oktatásod, innovatív gyakorlatod elemzésére, értékelésére, mert ennél többet is lehet fejlődni az önreflexióban.",
 
                 _ => string.Empty
             },
@@ -23,13 +96,13 @@ public class Evaluation
             StatType.Competency => level switch
             {
                 EvaluationLevel.Good =>
-                    "A pedagógiai felkészültség területén sok pontot szereztél, ami azt mutatja, hogy oktatói gyakorlatodban kellő szintű pedagógiai tudással és a tanuláshoz megfelelő motivációval rendelkezel. Rendszeresen és következetesen használod pedagógiai tudásod a hallgatói tanulás támogatására és az innovatív megoldások kialakításához. Biztatunk arra, hogy kollégáiddal is bátran oszd meg jógyakorlataid, pedagógiai ötleteid akár konferenciákon, publikációk formájában!",
+                    "Már most látszik, hogy fontos neked az oktatói szakmai felkészültség, sokat fejlődtél e területen.",
 
                 EvaluationLevel.Average =>
-                    "A pedagógiai felkészültség területén gyűjtött pontjaid alapján nyitott vagy a felsőoktatás-pedagógia területére és vannak már releváns ismereteid a erről. Jó úton jársz, de tudásodat érdemes még újabb szakirodalmakkal bővíteni és ezeket érdemes a mindennapi oktatási gyakorlatodban is tudatosan alkalmazni. Ezáltal a gyakorlatod eredményességét is növelheted.",
+                    "Már most látszik, hogy az oktatói szakmai felkészültség területén elindultál a fejlődés útján.",
 
                 EvaluationLevel.Bad =>
-                    "A pedagógiai felkészültség területén kevés pontot gyűjtöttél, ami arra utalhat, hogy kevésbé tartod fontosnak a pedagógiai kérdésekben való elmélyülést. Fontos lenne jobban kihasználnod a felsőoktatás-pedagógiai terület adta lehetőségeket, információkat és tapasztalatokat gyűjteni kollégáktól, a tudományterület szakirodalmának megismerésével.",
+                    "Érdemes jobban odafigyelned, az oktatói szakmai felkészültséged tudatos fejlesztésére, mert ennél többet is lehet fejlődni a felkészültségben.",
 
                 _ => string.Empty
             },
@@ -37,13 +110,13 @@ public class Evaluation
             StatType.Initiative => level switch
             {
                 EvaluationLevel.Good =>
-                    "A kezdeményezőkészség területén sok pontot szereztél, ami azt mutatja, hogy felismered a változtatásra alkalmas helyzeteket, aktívan mozgósítod magad körül a kreatív embereket és az ötletek megvalósítóit is, továbbá nagy biztonsággal hozol meg olyan döntéseket, amelyek pozitív változásokat indítanak el az oktatásban. Agilis hozzáállásod olyan érdemi folyamatokat katalizálhat, melyek nélküled talán nem valósulnának meg, de ha az élre állsz, mások számára is teret nyitsz. Csak így tovább! ",
+                    "Már most látszik, hogy fontos neked a kezdeményezőkészség, a változtatásra alkalmas helyzetek kihasználása, sokat fejlődtél e területen.",
 
                 EvaluationLevel.Average =>
-                    "A kezdeményezőkészség területén gyűjtött pontjaid alapján felismered a változtatásra alkalmas helyzeteket, és hajlamos vagy megosztani az ötleteidet másokkal, akik kreativitásukkal vagy a megvalósításban hasznodra lehetnek. Nem zárkózol el olyan döntések meghozatalától, amelyek pozitív változásokat indítanak el az oktatásban. Jó alapokkal rendelkezel, csak talán esetleges még, hogy a benned rejlő kezdeményezőkészségnek adsz-e teret vagy sem, amit a környezeted is változóan fogadhat. Érdemes elmélyítened magadban azokat a kezdeményezéseidet, melyekben sikerélményt éltél át. Segítséget jelenthet az is, ha biztonságos környezetet alakítasz ki magad körül, ahol annak az érzésnek is van helye, hogy nem minden kezdeményezésből lesz végül valami, sőt!",
+                    "Már most látszik, hogy a kezdeményezőkészség, a változtatásra alkalmas helyzetek kihasználása terén elindultál a fejlődés útján.",
 
                 EvaluationLevel.Bad =>
-                    "A kezdeményezőkészség területén kevés pontot gyűjtöttél, ami arra utalhat, hogy ha felismered is a változtatásra alkalmas helyzeteket, nem azonosítod a körülötted lévő emberek közt azokat, akik kreativitásukkal vagy az ötletek megvalósításában támaszkodhatnál. Kevéssé bízol abban, hogy ötleteid érdemi pozitív változásokat indítanak el az oktatásban, vagy hogy megérné a befektetett energia. (Érdemes lenne megfigyelned, hogy egyéb helyzetekben kikben látsz magad körül kreativitást, és kiket tartasz erősnek a dolgok megvalósításában.) Talán kellemes meglepetésben lesz részed, ha a megfelelő környezetben ötleteiddel mások számára is teret nyitsz, hiszen bevonódásukkal téged is megerősítenek abban, hogy érdemes kezdeményezned.",
+                    "Érdemes jobban odafigyelned a kezdeményezésre, a változtatásra alkalmas helyzetek megtalálására, mert ennél többet is lehet fejlődni a kezdeményezőkészség területén.",
 
                 _ => string.Empty
             },
@@ -51,13 +124,13 @@ public class Evaluation
             StatType.Creativity => level switch
             {
                 EvaluationLevel.Good =>
-                    "A kreativitás területén sok pontot szereztél, ami azt mutatja, hogy képes vagy több oldalról is megközelíteni a dolgokat, és ugyanabból a kiindulópontból egymástól akár teljesen eltérő megoldásokra is jutni. Rugalmasan váltogatod a nézőpontokat, és szívesen játszol el ugyanazzal a gondolattal egynél több nekifutásból. Ez nagy szabadságot és magabiztosságot adhat saját oktatói gyakorlatodban, ami mások számára is inspiráló. Kreativitásod több ponton is fontos szereplővé tehet egy innovációs folyamatban. Használd ki a lehetőségeket, amikor megmutathatod a kreativitásod olyan kollégák számára, akik esetleg más kompetenciaterületeken erősebbek, mert nagyon jól kiegészíthetitek egymást!",
+                    "Már most látszik, hogy nyitott vagy a kreativitásra, új nézőpontok és ötletek bevonására, sokat fejlődtél e területen.",
 
                 EvaluationLevel.Average =>
-                    "A kreativitás területén gyűjtött pontjaid alapján képes vagy rugalmasan állni egy oktatási helyzethez, és hajlandó vagy több szempontból megközelíteni a feladatot, még ha ez a komfortzónádból való kilépéssel jár is. Nyitott vagy rá, hogy az innovációs folyamat valamely fázisában eltérj a megszokottól és alternatívákban is gondolkodj.  Érdemes megosztani az ötleteidet olyanokkal, akik új perspektívából inspirálhatnak; illetve az oktatási gyakorlatodban is alkalmazni a nem-szakmai, hétköznapi színterekről szerzett tapasztalataidat, ahol kreatívnak érzed magad.",
+                    "Már most látszik, hogy a kreativitásban, az új nézőpontok, ötletek keresésében elindultál a fejlődés útján.",
 
                 EvaluationLevel.Bad =>
-                    "A kreativitás területén kevés pontot gyűjtöttél, ami arra utalhat, hogy hajlamos vagy a dolgokat inkább egy, már ismert módon megközelíteni. Ennek hátrányát leggyakrabban akkor érezheted, amikor valami kizökkent a megszokottból, az oktatási gyakorlatodban korlátozva érzed magad, esetleg túlzott energiát követel tőled vagy egyenesen lehetetlennek tűnik számodra valami. Érdemes megfigyelni, hogy mások milyen megoldásokat alkalmaznak hasonló helyzetekre; esetleg megosztani az ötleteidet olyanokkal, akik új perspektívából inspirálhatnak; illetve azonosítani önmagadban azokat a színtereket, akár hétköznapi példákat, ahol kreatívnak érzed magad.",
+                    "Érdemes jobban odafigyelned, hogy új nézőpontokat, ötleteket vonj be az oktatási gyakorlatodba, mert ennél többet is lehet fejlődni a kreativitás területén.",
 
                 _ => string.Empty
             },
@@ -65,13 +138,13 @@ public class Evaluation
             StatType.Cooperation => level switch
             {
                 EvaluationLevel.Good =>
-                    "A csapatmunka területén sok pontot szereztél, ami azt mutatja, hogy tudatosan és hatékonyan működsz együtt másokkal egy közös cél elérése érdekében. Kommunikációd nyitott és támogató, aktívan hozzájárulsz a csoport jó légköréhez, figyelsz másokra, és empatikusan reagálsz a csapattagok igényeire. Megbízhatóan és elszámoltathatóan dolgozol, és a felmerülő konfliktusokat konstruktívan, a megoldásra törekedve kezeled. Jó példát mutatsz az együttműködésben, hiszen a csapatod számára te is biztonságos, inspiráló közeget teremtesz. Remek lehet veled csapatban dolgozni!",
+                    "Már most látszik, hogy nyitott vagy az együttműködésre, közös problémamegoldásra, sokat fejlődtél e területen.",
 
                 EvaluationLevel.Average =>
-                    "A csapatmunka területén gyűjtött pontjaid alapján képes vagy másokkal közösen dolgozni, és nyitott vagy az együttműködésre. Törekszel a közös célok elérésére, kommunikációd alapvetően konstruktív, és igyekszel alkalmazkodni a csapat igényeihez. Ugyanakkor előfordulhat, hogy bizonyos helyzetekben még nehezebben kezeled a véleménykülönbségeket, vagy nem mindig találod meg az egyensúlyt az önálló kezdeményezés és az együttműködés között. Érdemes tudatosan figyelni arra, hogy aktívabban bevond a csapattagokat, illetve nyitottan kezeld a visszajelzéseiket.",
+                    "Már most látszik, hogy az együttműködés, a közös problémamegoldás területén elindultál a fejlődés útján.",
 
                 EvaluationLevel.Bad =>
-                    "A csapatmunka területén kevés pontot gyűjtöttél, ami arra utalhat, hogy az együttműködési helyzetekben jelenleg kevésbé érzed komfortosan magad, vagy nehezen találod meg a szereped egy közös cél érdekében működő csoportban. Előfordulhat, hogy inkább az önálló munkát részesíted előnyben, vagy hogy a kommunikáció, alkalmazkodás, illetve konfliktuskezelés terén még van fejlődési lehetőséged. Érdemes tudatosan figyelni arra, hogyan tudnád jobban kihasználni a csapatmunka adta előnyöket, és keresni azokat a helyzeteket, ahol biztonságos környezetben gyakorolhatod a közös döntéshozatalt, empatikus figyelmet és konstruktív párbeszédet.",
+                    "Érdemes jobban odafigyelned, a másokkal való együttműködésre, közös problémamegoldásra, mert ennél többet is lehet fejlődni az együttműködésben.",
 
                 _ => string.Empty
             },
