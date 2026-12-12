@@ -36,10 +36,9 @@ public class Evaluation
         };
     }
 
-    public static string GetHalftimeEvaluation(StatType statType, int currentValue, int initialValue, ILogger logger)
+    public static string GetHalftimeEvaluation(StatType statType, int gainedValue, ILogger logger)
     {
-        var statGain = currentValue - initialValue;
-        var level = statGain switch
+        var level = gainedValue switch
         {
             < 3 => EvaluationLevel.Bad,
             < 5 => EvaluationLevel.Average,
@@ -52,10 +51,9 @@ public class Evaluation
         return text;
     }
 
-    public static string GetTerminalEvaluation(StatType statType, int currentValue, int initialValue, ILogger logger)
+    public static string GetTerminalEvaluation(StatType statType, int gainedValue, ILogger logger)
     {
-        var statGain = currentValue - initialValue;
-        var level = statGain switch
+        var level = gainedValue switch
         {
             < 9 => EvaluationLevel.Bad,
             < 13 => EvaluationLevel.Average,
