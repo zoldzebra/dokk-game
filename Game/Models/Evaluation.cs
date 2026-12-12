@@ -18,11 +18,11 @@ public class Evaluation
     {
         return success switch
         {
-            < 17 => "A hallgatók motivációja alig erősödött. Ahhoz, hogy az oktatási innovációnak értelme legyen, ennél nagyobb hatással kell bírnia a hallgatókra.",
-            < 28 => "A hallgatók motivációja erősödött az újításaitok hatására, de azért érdemes átgondolnod, hogyan lehetett volna az újításaitokat úgy végig venni, hogy az jobban tetszen a hallgatóknak, ők maguk jobban bevonódjanak és a magukénak érezzék a változásokat.",
-            < 33 => "A hallgatók motivációja pozitívan fejlődött. A véghez vitt újításaitoknak volt értelme.",
-            < 37 => "A hallgatók motivációja kimagasló mértékben javult. A véghez vitt újításaitok teljes mértékben meghozták a kívánt hatást.",
-            _ => "A hallgatók motivációs szintje elképesztő mértékben emelkedett. A véghez vitt újításaitok nemcsak meghozták a kívánt hatást, hanem messze túlszárnyalták azt!"
+            < 17 => "A <hedgie-b>hallgatók motivációja</hedgie-b> alig erősödött. Ahhoz, hogy az oktatási innovációnak értelme legyen, ennél nagyobb hatással kell bírnia a hallgatókra.",
+            < 28 => "A <hedgie-b>hallgatók motivációja</hedgie-b> erősödött az újításaitok hatására, de azért érdemes átgondolnod, hogyan lehetett volna az újításaitokat úgy végig venni, hogy az jobban tetszen a hallgatóknak, ők maguk jobban bevonódjanak és a magukénak érezzék a változásokat.",
+            < 33 => "A <hedgie-b>hallgatók motivációja</hedgie-b> pozitívan fejlődött. A véghez vitt újításaitoknak volt értelme.",
+            < 37 => "A <hedgie-b>hallgatók motivációja</hedgie-b> kimagasló mértékben javult. A véghez vitt újításaitok teljes mértékben meghozták a kívánt hatást.",
+            _ => "A <hedgie-b>hallgatók motivációs</hedgie-b> szintje elképesztő mértékben emelkedett. A véghez vitt újításaitok nemcsak meghozták a kívánt hatást, hanem messze túlszárnyalták azt!"
         };
     }
 
@@ -31,8 +31,8 @@ public class Evaluation
         var energyLoss = initialEnergy - currentEnergy;
         return energyLoss switch
         {
-            >= 35 => "Mindezt viszont úgy érted el, hogy sok energiát áldoztál az újításra. Erre figyelj máskor, nehogy hosszú távon túlzottan kimerülj oktatóként!",
-            _ => "Ráadásul mindezt úgy érted el, hogy jól gazdálkodtál az energiáddal."
+            >= 35 => "Mindezt viszont úgy érted el, hogy sok <hedgie-b>energiát</hedgie-b> áldoztál az újításra. Erre figyelj máskor, nehogy hosszú távon túlzottan kimerülj oktatóként!",
+            _ => "Ráadásul mindezt úgy érted el, hogy jól gazdálkodtál az <hedgie-b>energiáddal</hedgie-b>."
         };
     }
 
