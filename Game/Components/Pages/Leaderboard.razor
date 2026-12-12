@@ -53,15 +53,16 @@
                 {
                     var iconPath = $"src/Icons/{stat.Value.Canonical.ToLower()}.png";
                     var cssClass = $"player-stat stat-{stat.Value.Canonical.ToLower()}";
+                    var gainedValue = stat.Value.Value - initialStats[stat.Key].Value;
 
                     <div class="evaluation-card">
                         <div class="@cssClass">
                             <div class="shine" />
                             <img src="@iconPath" class="stat-icon" />
-                            <span class="value">@stat.Value.Value</span>
+                            <span class="value">@gainedValue</span>
                         </div>
                         <h3>@stat.Key</h3>
-                        <p>@Evaluation.GetTerminalEvaluation(stat.Value.Type, stat.Value.Value, initialStats[stat.Key].Value, Logger)</p>
+                        <p>@Evaluation.GetTerminalEvaluation(stat.Value.Type, gainedValue, Logger)</p>
                     </div>
                 }
             }
