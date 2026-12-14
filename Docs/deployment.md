@@ -2,15 +2,19 @@
 
 Jelen dokumentum a deployment folyamatát ismerteti.
 
+Az adatbázis-frissítéseket az adott release dokumentációja szerinti sorrendben, az új alkalmazásverzió indítása előtt kell futtatni. Éles adatbázison végzett módosítás előtt készíts helyreállítható mentést.
+
 ## 1. Lokális image build
 
 Futtasd az alábbi parancsot a projekt `Game` könyvtárában:
 
 ```bash
-docker build -t dokk-game:latest .
+docker build --platform linux/amd64 -t dokk-game:VERSION -t dokk-game:latest .
 ```
 
-Ellenőrizd, hogy létrejött-e az image:
+`VERSION` helyére verzióazonosító kerüljön (például `4.0-YYYYMMDD`). A production adatbázis-kapcsolat beállításához az `appsettings.Production.json` fájlnak a `Game` könyvtárban kell lennie a build során. Ez a fájl Git által ignorált, de a Docker image-be bekerül, ezért az image és az exportált `.tar` jelszót tartalmazhat; ezeket bizalmasan kell kezelni, és nem szabad a repositoryba feltölteni.
+
+Ellenőrizd, hogy létrejött-e a verziózott image:
 
 ```bash
 docker images
@@ -21,7 +25,7 @@ docker images
 A parancs egy `.tar` fájlba fogja csomagolni a projektet. A `VERSION` helyére a tényleges verziószám kerüljön!
 
 ```bash
-docker save dokk-game:latest -o dokk-game-VERSION.tar
+docker save -o dokk-game-VERSION.tar dokk-game:VERSION dokk-game:latest
 ```
 
 ## 3. Image átmásolása az ELTE szerverrére
@@ -29,7 +33,7 @@ docker save dokk-game:latest -o dokk-game-VERSION.tar
 A parancs a `.tar` fájlt a `misc` könyvtárba fogja másolni.
 
 ```bash
-scp -i C:\Users\Csump\.ssh\elte "C:\Users\Csump\source\repos\dokk-game\Game\dokk-game-VERSION.tar" strygm_manager@docker-prod2.caesar.elte.hu:~/misc/
+scp -i ~/.ssh/[your_private_key] [path/to/dokk-game-VERSION.tar] strygm_manager@docker-prod2.caesar.elte.hu:~/misc/
 ```
 
 ## 4. Belépés az ELTE szerverére
@@ -37,22 +41,23 @@ scp -i C:\Users\Csump\.ssh\elte "C:\Users\Csump\source\repos\dokk-game\Game\dokk
 Belépés előtt csatlakozni kell az ELTE VPN-jére. További előfeltételek az [adatbázis dokumentációjában](database.md) találhatók.
 
 ```bash
-ssh -i .\.ssh\elte strygm_manager@docker-prod2.caesar.elte.hu
+ssh -i ~/.ssh/[your_private_key] strygm_manager@docker-prod2.caesar.elte.hu
 ```
 
 ## 5. Image betöltése az ELTE szerveren
 
 ```bash
-cd misc
+cd ~/misc
+docker tag "$(docker inspect --format '{{.Image}}' dokk-game)" dokk-game:before-VERSION
 docker load -i dokk-game-VERSION.tar
 ```
 
 ## 6. Konténerindítás
 
-Konténerindítás a szükséges portkötéssel:
+A `compose.yaml` fájl a szerveren a `~/misc` könyvtárban található. Az új image betöltése után a konténer újralétrehozása:
 
 ```bash
-docker compose up -d
+docker compose up -d --force-recreate
 ```
 
 ## 7. Ellenőrzés
@@ -66,13 +71,13 @@ docker ps
 Logok megtekintése:
 
 ```bash
-docker logs dokk-game-VERSION
+docker logs --tail 50 dokk-game
 ```
 
 Lokális HTTP ellenőrzés a szerveren:
 
 ```bash
-curl http://localhost:10070
+curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:10070/
 ```
 
 ## 8. Éles környezet ellenőrzése
